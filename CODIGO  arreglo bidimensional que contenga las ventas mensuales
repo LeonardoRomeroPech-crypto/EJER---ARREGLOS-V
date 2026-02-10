@@ -1,0 +1,83 @@
+# -------------------------------
+# Datos base
+# -------------------------------
+
+departamentos = ["Mes", "Ropa", "Deportes", "Juguetería"]
+
+ventas = [
+    ["Enero",       12000,  8500,  6300],
+    ["Febrero",     13500,  9100,  7000],
+    ["Marzo",       14800, 10200,  8200],
+    ["Abril",       16000, 11000,  9000],
+    ["Mayo",        17200, 11800,  9800],
+    ["Junio",       18500, 12500, 10500],
+    ["Julio",       19000, 13000, 11000],
+    ["Agosto",      20000, 13800, 11800],
+    ["Septiembre",  19500, 13200, 11500],
+    ["Octubre",     21000, 14500, 12500],
+    ["Noviembre",   22500, 15500, 13500],
+    ["Diciembre",   26000, 18000, 16000]
+]
+
+# -------------------------------
+# Mostrar tabla
+# -------------------------------
+
+def mostrar_tabla():
+    print("------------------------------------------------------")
+    print("| Mes         | Ropa   | Deportes | Juguetería |")
+    print("------------------------------------------------------")
+    for fila in ventas:
+        print(f"| {fila[0]:<11} | {fila[1]:<6} | {fila[2]:<8} | {fila[3]:<10} |")
+    print("------------------------------------------------------")
+
+# -------------------------------
+# Insertar venta
+# -------------------------------
+
+def insertar_venta(mes, departamento, monto):
+    for fila in ventas:
+        if fila[0].lower() == mes.lower():
+            indice = departamentos.index(departamento)
+            fila[indice] = monto
+            print("Venta insertada correctamente.")
+            return
+    print("Mes no encontrado.")
+
+# -------------------------------
+# Buscar venta
+# -------------------------------
+
+def buscar_venta(mes, departamento):
+    for fila in ventas:
+        if fila[0].lower() == mes.lower():
+            indice = departamentos.index(departamento)
+            print(f"Venta encontrada: {fila[indice]}")
+            return fila[indice]
+    print("Venta no encontrada.")
+    return None
+
+# -------------------------------
+# Eliminar venta
+# -------------------------------
+
+def eliminar_venta(mes, departamento):
+    for fila in ventas:
+        if fila[0].lower() == mes.lower():
+            indice = departamentos.index(departamento)
+            fila[indice] = 0
+            print("Venta eliminada correctamente.")
+            return
+    print("No se pudo eliminar la venta.")
+
+# -------------------------------
+# Ejecución del programa
+# -------------------------------
+
+mostrar_tabla()
+
+insertar_venta("Marzo", "Ropa", 15000)
+buscar_venta("Marzo", "Ropa")
+eliminar_venta("Marzo", "Ropa")
+
+mostrar_tabla()
